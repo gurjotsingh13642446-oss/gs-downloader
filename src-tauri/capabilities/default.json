@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissions for the main window. Privileged operations (files, dialogs, clipboard, updates) are only reachable through typed Rust commands, so the webview needs no plugin permissions.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

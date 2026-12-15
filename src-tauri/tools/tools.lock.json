@@ -1,0 +1,28 @@
+{
+  "note": "Windows sidecar binaries shipped with GS Downloader. Re-fetch with `npm run fetch-tools`.",
+  "tools": [
+    {
+      "file": "yt-dlp.exe",
+      "version": "2026.12.12",
+      "source": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe",
+      "checksumUrl": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/SHA2-256SUMS",
+      "sha256": "4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6"
+    },
+    {
+      "file": "ffmpeg.exe",
+      "version": "8.1",
+      "source": "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl-8.1.zip",
+      "archivePath": "ffmpeg-n8.1-latest-win64-gpl-8.1/bin/ffmpeg.exe",
+      "archiveSha256": "6c6b000e56f9301f40347a89c9d549bd17ba643279ff11dd48c31f0333429e17",
+      "sha256": "cf3dd22c83d10e68a2a34eba8cb8b0bbb035057f6f9a9a550ed550b9881348c8"
+    },
+    {
+      "file": "ffprobe.exe",
+      "version": "8.1",
+      "source": "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl-8.1.zip",
+      "archivePath": "ffmpeg-n8.1-latest-win64-gpl-8.1/bin/ffprobe.exe",
+      "archiveSha256": "6c6b000e56f9301f40347a89c9d549bd17ba643279ff11dd48c31f0333429e17",
+      "sha256": "9371d55d3fa277df7558fcb20d44d9a6d8de8a70e7f5312a1de01b92707e99a3"
+    }
+  ]
+}
