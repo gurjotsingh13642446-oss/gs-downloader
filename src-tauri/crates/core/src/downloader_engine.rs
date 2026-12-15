@@ -796,7 +796,9 @@ mod tests {
 
     #[test]
     fn output_template_escapes_percent_signs() {
-        assert_eq!(output_template(Path::new("/d"), "100% pure"), "/d/100%% pure.%(ext)s");
+               // The separator is platform-native ("/" on Unix, "\" on Windows).
+        let expected = Path::new("/d").join("100%% pure.%(ext)s").to_string_lossy().into_owned();
+        assert_eq!(output_template(Path::new("/d"), "100% pure"), expected);
     }
 
     #[test]
