@@ -1,0 +1,8 @@
+node_modules/
+dist/
+build/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/tools/*.exe
+*.log
+.DS_Store
