@@ -138,8 +138,9 @@ mod tests {
 
     #[test]
     fn safe_join_keeps_names_inside_the_directory() {
-        let dir = Path::new("/downloads");
-        let joined = safe_join(dir, "../../etc/passwd").unwrap();
+               // Absolute on both Unix and Windows.
+        let dir = std::env::temp_dir().join("gs-safe-join");
+        let joined = safe_join(&dir, "../../etc/passwd").unwrap();
         assert_eq!(joined.parent().unwrap(), dir);
         assert!(!joined.components().any(|c| c.as_os_str() == ".."));
     }
