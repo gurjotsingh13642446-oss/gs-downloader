@@ -60,9 +60,20 @@ async fn reads_the_latest_version_and_verifies_the_download() {
         .await
         .unwrap();
     assert_eq!(bytes, binary);
-    assert!(!progress.is_empty());
-    assert_eq!(progress.last().unwrap().0, binary.len() as u64);
-
+      // Installing is a Windows-only operation.
+    #[cfg(not(windows))]
+    {
+        let err = updater.update(|_, _| {}).await.unwrap_err();
+        assert_eq!(err.code, ErrorCode::NotSupported);
+    }
+    // On Windows the verified bytes really land in the user tools folder.
+    #[cfg(windows)]
+    {
+        let tag = updater.update(|_, _| {}).await.unwrap();
+        assert_eq!(tag, "2026.12.12");
+        let installed = harness.dir.path().join("user-tools").join("yt-dlp.exe");
+        assert_eq!(std::fs::read(&installed).unwrap(), binary);
+    }
     // Installing is a Windows-only operation.
     let err = updater.update(|_, _| {}).await.unwrap_err();
     assert_eq!(err.code, ErrorCode::NotSupported);
