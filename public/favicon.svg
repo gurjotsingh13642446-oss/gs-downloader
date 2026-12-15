@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="GS Downloader">
+  <defs>
+    <linearGradient id="gs-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131A36"/>
+      <stop offset="0.55" stop-color="#1A1F42"/>
+      <stop offset="1" stop-color="#2B2060"/>
+    </linearGradient>
+    <radialGradient id="gs-glow" cx="0.80" cy="0.14" r="0.95">
+      <stop offset="0" stop-color="#7C5CFF" stop-opacity="0.62"/>
+      <stop offset="0.55" stop-color="#7C5CFF" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gs-glow2" cx="0.12" cy="0.95" r="0.75">
+      <stop offset="0" stop-color="#35D4F2" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#35D4F2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gs-arrow" gradientUnits="userSpaceOnUse" x1="512" y1="350" x2="512" y2="688">
+      <stop offset="0" stop-color="#8F73FF"/>
+      <stop offset="1" stop-color="#3FD9F5"/>
+    </linearGradient>
+    <linearGradient id="gs-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle background -->
+  <rect width="1024" height="1024" rx="232" fill="url(#gs-bg)"/>
+  <rect width="1024" height="1024" rx="232" fill="url(#gs-glow)"/>
+  <rect width="1024" height="1024" rx="232" fill="url(#gs-glow2)"/>
+  <rect x="3" y="3" width="1018" height="1018" rx="229" fill="none" stroke="url(#gs-edge)" stroke-width="6"/>
+
+  <!-- Crossbar that becomes a download arrow (drawn beneath the ring) -->
+  <path d="M 782 512 L 512 512"
+        fill="none" stroke="url(#gs-arrow)" stroke-width="64" stroke-linecap="butt"/>
+  <path d="M 512 350 L 512 640"
+        fill="none" stroke="url(#gs-arrow)" stroke-width="64" stroke-linecap="round"/>
+  <path d="M 414 590 L 512 688 L 610 590"
+        fill="none" stroke="url(#gs-arrow)" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- "G" ring -->
+  <path d="M 712.6 331.3 A 270 270 0 1 0 782 512"
+        fill="none" stroke="#FFFFFF" stroke-width="88" stroke-linecap="round"/>
+</svg>
