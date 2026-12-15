@@ -49,7 +49,10 @@ async fn reads_the_latest_version_and_verifies_the_download() {
     assert_eq!(updater.latest_version().await.unwrap(), "2026.12.12");
     let info = updater.check().await.unwrap();
     assert_eq!(info.latest_version.as_deref(), Some("2026.12.12"));
-    assert!(info.update_available, "no yt-dlp is installed in this test");
+       // A machine may already have yt-dlp installed (CI puts it on PATH), so the flag
+    // is checked against whatever version was found instead of assuming none.
+    assert_eq!(info.update_available, info.current_version.as_deref() != Some("2026.12.12"));
+    assert_eq!(info.supported, cfg!(windows));
 
     let mut progress = Vec::new();
     let bytes = updater
