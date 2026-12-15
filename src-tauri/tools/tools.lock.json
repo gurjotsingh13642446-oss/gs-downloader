@@ -1,5 +1,5 @@
 {
-  "note": "Windows sidecar binaries shipped with GS Downloader. Re-fetch with `npm run fetch-tools`.",
+  "note": "Windows sidecar binaries shipped with GS Downloader. Re-fetch with `npm run fetch-tools`. The FFmpeg release is pinned to a fixed tag; the \"latest\" asset changes daily and must not be used.",
   "tools": [
     {
       "file": "yt-dlp.exe",
@@ -11,17 +11,17 @@
     {
       "file": "ffmpeg.exe",
       "version": "8.1",
-      "source": "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl-8.1.zip",
-      "archivePath": "ffmpeg-n8.1-latest-win64-gpl-8.1/bin/ffmpeg.exe",
-      "archiveSha256": "6c6b000e56f9301f40347a89c9d549bd17ba643279ff11dd48c31f0333429e17",
+      "source": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-12-14-12-45/ffmpeg-n8.1.4-24-ge1b5b997de-win64-gpl-8.1.zip",
+      "archivePath": "ffmpeg-n8.1.4-24-ge1b5b997de-win64-gpl-8.1/bin/ffmpeg.exe",
+      "archiveSha256": "2b65ab399e276a9406ef17200be781c50314d2e10599cc773a88e38264b47807",
       "sha256": "cf3dd22c83d10e68a2a34eba8cb8b0bbb035057f6f9a9a550ed550b9881348c8"
     },
     {
       "file": "ffprobe.exe",
       "version": "8.1",
-      "source": "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl-8.1.zip",
-      "archivePath": "ffmpeg-n8.1-latest-win64-gpl-8.1/bin/ffprobe.exe",
-      "archiveSha256": "6c6b000e56f9301f40347a89c9d549bd17ba643279ff11dd48c31f0333429e17",
+      "source": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-12-14-12-45/ffmpeg-n8.1.4-24-ge1b5b997de-win64-gpl-8.1.zip",
+      "archivePath": "ffmpeg-n8.1.4-24-ge1b5b997de-win64-gpl-8.1/bin/ffprobe.exe",
+      "archiveSha256": "2b65ab399e276a9406ef17200be781c50314d2e10599cc773a88e38264b47807",
       "sha256": "9371d55d3fa277df7558fcb20d44d9a6d8de8a70e7f5312a1de01b92707e99a3"
     }
   ]
