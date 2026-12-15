@@ -6,6 +6,10 @@ on:
     tags: ['v*']
   workflow_dispatch:
 
+permissions:
+  contents: write # publish releases on tags
+  issues: write   # file the test log when a run fails
+
 jobs:
   build:
     name: Build and test on Windows
@@ -45,7 +49,37 @@ jobs:
           GS_TEST_YTDLP: ${{ github.workspace }}\src-tauri\tools\yt-dlp.exe
         run: |
           $env:PATH = "$PWD\tools;$env:PATH"
-          cargo test -p gs-core
+          # --no-fail-fast: one failing test binary must not hide the results of the rest.
+          # cmd does the redirection so cargo's stderr cannot confuse PowerShell.
+          cmd /c "cargo test -p gs-core --no-fail-fast > test-output.txt 2>&1"
+          $code = $LASTEXITCODE
+          Get-Content test-output.txt
+          exit $code
+
+      - name: Save the test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-test-log
+          path: src-tauri/test-output.txt
+          if-no-files-found: ignore
+
+      # Puts the failure output in a public issue, so it can be read without
+      # signing in to GitHub or copying logs out of the Actions page.
+      - name: Report the test log on failure
+        if: failure()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $log = ''
+          if (Test-Path 'src-tauri/test-output.txt') { $log = Get-Content -Raw 'src-tauri/test-output.txt' }
+          if ($log.Length -gt 50000) { $log = $log.Substring($log.Length - 50000) }
+          $short = $env:GITHUB_SHA.Substring(0, 7)
+          $run = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          $body = "Commit: $env:GITHUB_SHA`nRun: $run`n`n``````text`n$log`n``````"
+          Set-Content -Path 'ci-failure.md' -Value $body -NoNewline
+          gh issue create --title "Windows CI failure: $short" --body-file ci-failure.md
 
       - name: Stage the application
         shell: pwsh
