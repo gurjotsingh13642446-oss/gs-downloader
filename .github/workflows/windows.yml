@@ -1,0 +1,78 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build and test on Windows
+    runs-on: windows-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install NSIS
+        run: choco install nsis -y --no-progress
+
+      - name: Fetch the media tools
+        run: node scripts/fetch-tools.mjs --out src-tauri/tools
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build the frontend
+        run: npm run build
+
+      - name: Build the backend
+        working-directory: src-tauri
+        run: cargo build --release -p gs-downloader --features tauri/custom-protocol
+
+      - name: Run the engine tests
+        working-directory: src-tauri
+        shell: pwsh
+        env:
+          GS_TEST_YTDLP: ${{ github.workspace }}\src-tauri\tools\yt-dlp.exe
+        run: |
+          $env:PATH = "$PWD\tools;$env:PATH"
+          cargo test -p gs-core
+
+      - name: Stage the application
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Path 'build/win/tools' -Force | Out-Null
+          Copy-Item 'src-tauri/target/release/gs-downloader.exe' 'build/win/'
+          if (Test-Path 'src-tauri/target/release/WebView2Loader.dll') {
+            Copy-Item 'src-tauri/target/release/WebView2Loader.dll' 'build/win/'
+          }
+          Copy-Item 'src-tauri/tools/*.exe' 'build/win/tools/'
+
+      - name: Compile the installer
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json | ConvertFrom-Json).version
+          New-Item -ItemType Directory -Path dist -Force | Out-Null
+          makensis /V2 /DAPP_VERSION=$version /DBUILD_DIR="$PWD/build/win" /DOUT_FILE="$PWD/dist/GS-Downloader-Setup-$version-x64.exe" installer/gs-downloader.nsi
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: GS-Downloader-Setup-x64
+          path: dist/GS-Downloader-Setup-*-x64.exe
+
+      - name: Publish a release on tags
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/GS-Downloader-Setup-*-x64.exe
