@@ -29,8 +29,10 @@ async function download(url) {
 
 function extract(zipPath, entry, target) {
   if (process.platform === 'win32') {
-    const script = `Expand-Archive -LiteralPath '${zipPath}' -DestinationPath '${target}' -Force`;
-    execFileSync('powershell', ['-NoProfile', '-Command', script], { stdio: 'inherit' });
+    // Windows ships bsdtar, which reads zip archives. PowerShell's Expand-Archive
+    // fails on this archive ("Cannot find an overload for ExtractToDirectory"), so it
+    // is not used. The archive's folder structure is kept; `ensure` finds the file.
+    execFileSync('tar', ['-xf', zipPath, '-C', target], { stdio: 'inherit' });
   } else {
     execFileSync('unzip', ['-o', '-q', '-j', zipPath, entry, '-d', target], { stdio: 'inherit' });
   }
@@ -53,7 +55,7 @@ async function ensure(tool) {
       const zip = join(work, 'archive.zip');
       writeFileSync(zip, data);
       extract(zip, tool.archivePath, work);
-      // unzip -j flattens the archive's folders; PowerShell's Expand-Archive keeps them.
+      // unzip -j flattens the archive's folders; tar and Expand-Archive keep them.
       const extracted = [join(work, tool.file), join(work, ...tool.archivePath.split('/'))].find((candidate) =>
         existsSync(candidate),
       );
