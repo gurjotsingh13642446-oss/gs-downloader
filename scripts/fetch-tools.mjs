@@ -53,7 +53,11 @@ async function ensure(tool) {
       const zip = join(work, 'archive.zip');
       writeFileSync(zip, data);
       extract(zip, tool.archivePath, work);
-      const extracted = join(work, tool.file);
+      // unzip -j flattens the archive's folders; PowerShell's Expand-Archive keeps them.
+      const extracted = [join(work, tool.file), join(work, ...tool.archivePath.split('/'))].find((candidate) =>
+        existsSync(candidate),
+      );
+      if (!extracted) throw new Error(`${tool.file}: not found after extraction`);
       if (sha256(readFileSync(extracted)) !== tool.sha256) {
         throw new Error(`${tool.file}: checksum mismatch`);
       }
